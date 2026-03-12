@@ -1,0 +1,1136 @@
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+
+<!-- Perplexity Computer Attribution — SEO Meta Tags -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrostPulse — Frozen Foods Market Intelligence Dashboard</title>
+<meta name="description" content="Market intelligence dashboard for frozen foods and breaded products, with product opportunity analysis and competitive insights.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* ========= RESET & BASE ========= */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;scroll-behavior:smooth;overflow:hidden;height:100%}
+body{height:100%;font-family:'Inter',sans-serif;font-size:14px;line-height:1.5}
+
+/* ========= COLOR TOKENS ========= */
+:root,[data-theme="light"]{
+  --bg:#f5f5f0;--surface:#ffffff;--surface-2:#fafaf7;--surface-offset:#eeede8;
+  --border:#ddd9d3;--divider:#e5e3dd;
+  --text:#1a1a17;--text-muted:#6b6b65;--text-faint:#a3a29d;
+  --primary:#0f6b5e;--primary-light:#e8f5f0;--primary-hover:#0a5249;
+  --accent-blue:#2563eb;--accent-orange:#e97316;--accent-red:#dc2626;
+  --accent-purple:#7c3aed;--accent-teal:#0891b2;--accent-green:#16a34a;
+  --accent-pink:#db2777;--accent-amber:#d97706;
+  --chart-1:#0f6b5e;--chart-2:#2563eb;--chart-3:#e97316;--chart-4:#7c3aed;
+  --chart-5:#0891b2;--chart-6:#dc2626;--chart-7:#16a34a;--chart-8:#db2777;
+  --chart-9:#d97706;--chart-10:#6366f1;--chart-11:#14b8a6;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.06);--shadow-md:0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg:0 12px 32px rgba(0,0,0,0.12);
+  --kpi-up:#16a34a;--kpi-down:#dc2626;--kpi-flat:#a3a29d;
+}
+[data-theme="dark"]{
+  --bg:#0f0f0e;--surface:#1a1918;--surface-2:#201f1d;--surface-offset:#161514;
+  --border:#2e2d2b;--divider:#252423;
+  --text:#d4d3d0;--text-muted:#8a8985;--text-faint:#5a5957;
+  --primary:#4db8a4;--primary-light:rgba(77,184,164,0.12);--primary-hover:#3ea08e;
+  --accent-blue:#60a5fa;--accent-orange:#fb923c;--accent-red:#f87171;
+  --accent-purple:#a78bfa;--accent-teal:#22d3ee;--accent-green:#4ade80;
+  --accent-pink:#f472b6;--accent-amber:#fbbf24;
+  --chart-1:#4db8a4;--chart-2:#60a5fa;--chart-3:#fb923c;--chart-4:#a78bfa;
+  --chart-5:#22d3ee;--chart-6:#f87171;--chart-7:#4ade80;--chart-8:#f472b6;
+  --chart-9:#fbbf24;--chart-10:#818cf8;--chart-11:#2dd4bf;
+  --shadow-sm:0 1px 2px rgba(0,0,0,0.2);--shadow-md:0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg:0 12px 32px rgba(0,0,0,0.4);
+  --kpi-up:#4ade80;--kpi-down:#f87171;--kpi-flat:#5a5957;
+}
+body{background:var(--bg);color:var(--text)}
+
+/* ========= DASHBOARD LAYOUT ========= */
+.dashboard{display:grid;grid-template-columns:240px 1fr;grid-template-rows:56px 1fr;height:100dvh}
+.sidebar{grid-row:1/-1;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:0}
+.topbar{grid-column:2;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:10}
+.main{grid-column:2;overflow-y:auto;overscroll-behavior:contain;padding:24px;display:flex;flex-direction:column;gap:24px}
+
+/* ========= SIDEBAR ========= */
+.sidebar-brand{padding:16px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.sidebar-brand svg{flex-shrink:0}
+.sidebar-brand-name{font-weight:700;font-size:15px;color:var(--text);letter-spacing:-0.02em}
+.sidebar-brand-sub{font-size:11px;color:var(--text-muted);margin-top:1px}
+.sidebar-section{padding:16px 12px 8px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-faint)}
+.sidebar-nav{list-style:none;padding:0 8px}
+.sidebar-nav li{margin-bottom:2px}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--text-muted);font-size:13px;font-weight:500;transition:all 180ms ease}
+.sidebar-nav a:hover{background:var(--surface-offset);color:var(--text)}
+.sidebar-nav a.active{background:var(--primary-light);color:var(--primary);font-weight:600}
+.sidebar-nav a svg{flex-shrink:0;width:18px;height:18px;opacity:0.7}
+.sidebar-nav a.active svg{opacity:1}
+.sidebar-footer{margin-top:auto;padding:12px;border-top:1px solid var(--border);text-align:center}
+.sidebar-footer a{color:var(--text-faint);text-decoration:none;font-size:11px}
+.sidebar-footer a:hover{color:var(--text-muted)}
+
+/* ========= TOPBAR ========= */
+.topbar-title{font-size:15px;font-weight:600;color:var(--text)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;background:var(--primary-light);color:var(--primary)}
+.theme-toggle{background:none;border:1px solid var(--border);border-radius:6px;padding:6px 8px;cursor:pointer;color:var(--text-muted);display:flex;align-items:center;transition:all 180ms ease}
+.theme-toggle:hover{background:var(--surface-offset);color:var(--text)}
+
+/* ========= CARDS & CONTAINERS ========= */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:var(--shadow-sm)}
+.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.card-title{font-size:13px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:0.04em}
+.card-subtitle{font-size:11px;color:var(--text-faint);margin-top:2px}
+
+/* ========= KPI CARDS ========= */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+.kpi-label{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em}
+.kpi-value{font-size:28px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-0.02em;line-height:1.1}
+.kpi-delta{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.kpi-delta.up{color:var(--kpi-up)}
+.kpi-delta.down{color:var(--kpi-down)}
+.kpi-delta.flat{color:var(--kpi-flat)}
+.kpi-note{font-size:11px;color:var(--text-faint);margin-top:2px}
+
+/* ========= CHART CONTAINERS ========= */
+.chart-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart-row.triple{grid-template-columns:1fr 1fr 1fr}
+.chart-container{position:relative;width:100%;height:300px}
+
+/* ========= DATA TABLE ========= */
+.table-wrap{overflow-x:auto;border-radius:8px;border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:var(--surface-offset);position:sticky;top:0;z-index:1}
+th{padding:10px 14px;text-align:left;font-weight:600;color:var(--text-muted);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid var(--border)}
+td{padding:10px 14px;border-bottom:1px solid var(--divider);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--surface-offset)}
+
+/* ========= PRODUCT OPPORTUNITY CARDS ========= */
+.opp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.opp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:all 180ms ease}
+.opp-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md)}
+.opp-rank{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font-size:13px;font-weight:700;flex-shrink:0}
+.opp-head{display:flex;align-items:center;gap:12px}
+.opp-name{font-size:14px;font-weight:600;color:var(--text);line-height:1.3}
+.opp-tags{display:flex;flex-wrap:wrap;gap:6px}
+.opp-tag{padding:3px 8px;border-radius:4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.03em}
+.opp-tag.trend{background:rgba(37,99,235,0.12);color:var(--accent-blue)}
+.opp-tag.whitespace{background:rgba(22,163,74,0.12);color:var(--accent-green)}
+.opp-tag.size{background:rgba(233,115,22,0.12);color:var(--accent-orange)}
+.opp-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}
+.opp-meta-item{display:flex;flex-direction:column;gap:2px}
+.opp-meta-label{color:var(--text-faint);font-size:10px;font-weight:600;text-transform:uppercase}
+.opp-meta-value{color:var(--text);font-weight:600}
+.opp-desc{font-size:12px;color:var(--text-muted);line-height:1.5}
+
+/* ========= TREND BADGES ========= */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.badge-green{background:rgba(22,163,74,0.12);color:var(--kpi-up)}
+.badge-red{background:rgba(220,38,38,0.12);color:var(--kpi-down)}
+.badge-blue{background:rgba(37,99,235,0.12);color:var(--accent-blue)}
+.badge-orange{background:rgba(233,115,22,0.12);color:var(--accent-orange)}
+.badge-purple{background:rgba(124,58,237,0.12);color:var(--accent-purple)}
+
+/* ========= SECTION VIEWS ========= */
+.section{display:none}
+.section.active{display:flex;flex-direction:column;gap:24px}
+.section-header{margin-bottom:4px}
+.section-title{font-size:18px;font-weight:700;color:var(--text);letter-spacing:-0.02em}
+.section-desc{font-size:13px;color:var(--text-muted);margin-top:4px;max-width:680px}
+
+/* ========= INSIGHT BOX ========= */
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.insight{background:var(--surface-offset);border-radius:8px;padding:14px 16px;display:flex;gap:10px;align-items:flex-start}
+.insight-icon{flex-shrink:0;width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.insight-icon.green{background:rgba(22,163,74,0.12);color:var(--accent-green)}
+.insight-icon.blue{background:rgba(37,99,235,0.12);color:var(--accent-blue)}
+.insight-icon.orange{background:rgba(233,115,22,0.12);color:var(--accent-orange)}
+.insight-icon.purple{background:rgba(124,58,237,0.12);color:var(--accent-purple)}
+.insight-icon.red{background:rgba(220,38,38,0.12);color:var(--accent-red)}
+.insight-content{flex:1}
+.insight-title{font-size:12px;font-weight:600;color:var(--text)}
+.insight-text{font-size:11px;color:var(--text-muted);margin-top:2px;line-height:1.4}
+
+/* ========= COMPETITIVE BAR ========= */
+.comp-bar{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.comp-bar-label{width:140px;font-size:12px;font-weight:500;color:var(--text);text-align:right;flex-shrink:0}
+.comp-bar-track{flex:1;height:24px;background:var(--surface-offset);border-radius:4px;overflow:hidden;position:relative}
+.comp-bar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:600;color:#fff;transition:width 800ms ease}
+.comp-bar-value{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:600;color:var(--text-muted)}
+
+/* ========= RESPONSIVE ========= */
+@media(max-width:960px){
+  .dashboard{grid-template-columns:1fr;grid-template-rows:56px 1fr}
+  .sidebar{display:none}
+  .chart-row{grid-template-columns:1fr}
+  .chart-row.triple{grid-template-columns:1fr}
+  .opp-grid{grid-template-columns:1fr}
+}
+
+/* ========= MONO NUMBERS ========= */
+.mono{font-family:'JetBrains Mono','Menlo',monospace;font-variant-numeric:tabular-nums lining-nums}
+
+/* ========= SOURCE LINK ========= */
+.source{font-size:10px;color:var(--text-faint);margin-top:8px}
+.source a{color:var(--text-faint);text-decoration:underline;text-underline-offset:2px}
+.source a:hover{color:var(--text-muted)}
+
+/* ========= SCROLL ANIMATION ========= */
+@media (prefers-reduced-motion: no-preference){
+  .card,.kpi,.opp-card{animation:fadeUp 400ms ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
+</head>
+<body>
+
+<div class="dashboard">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-label="FrostPulse logo">
+        <rect width="32" height="32" rx="8" fill="currentColor" style="color:var(--primary)"/>
+        <path d="M16 6v20M10 10l6 6 6-6M10 22l6-6 6 6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="sidebar-brand-name">FrostPulse</div>
+        <div class="sidebar-brand-sub">Market Intelligence</div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">Overview</div>
+    <ul class="sidebar-nav">
+      <li><a href="#" class="active" data-section="overview" onclick="switchSection('overview',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Market Overview</a></li>
+    </ul>
+
+    <div class="sidebar-section">Segments</div>
+    <ul class="sidebar-nav">
+      <li><a href="#" data-section="segments" onclick="switchSection('segments',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.4-8.6"/><path d="M21 3v9h-9"/></svg>
+        Product Segments</a></li>
+      <li><a href="#" data-section="breaded" onclick="switchSection('breaded',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4m-9.5-9.5h4m14 0h4M5.6 5.6l2.9 2.9m7 7l2.9 2.9M5.6 18.4l2.9-2.9m7-7l2.9-2.9"/></svg>
+        Breaded Products</a></li>
+    </ul>
+
+    <div class="sidebar-section">Strategy</div>
+    <ul class="sidebar-nav">
+      <li><a href="#" data-section="opportunities" onclick="switchSection('opportunities',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+        Product Opportunities</a></li>
+      <li><a href="#" data-section="trends" onclick="switchSection('trends',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/></svg>
+        Consumer Trends</a></li>
+      <li><a href="#" data-section="competitive" onclick="switchSection('competitive',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Competitive Landscape</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-title">Frozen Foods &amp; Breaded Products — Market Intelligence</div>
+    <div class="topbar-right">
+      <span class="topbar-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Updated Mar 2026
+      </span>
+      <button class="theme-toggle" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ============== OVERVIEW SECTION ============== -->
+    <div id="overview" class="section active">
+      <div class="section-header">
+        <div class="section-title">Market Overview</div>
+        <div class="section-desc">Global frozen food market intelligence with focus on the U.S. market, key product segments, and growth trajectories.</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Global Market (2025)</div>
+          <div class="kpi-value">$325B</div>
+          <div class="kpi-delta up">&#9650; 5.1% CAGR</div>
+          <div class="kpi-note">Projected $516B by 2034</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">U.S. Market (2025)</div>
+          <div class="kpi-value">$91.6B</div>
+          <div class="kpi-delta up">&#9650; 7.7% CAGR</div>
+          <div class="kpi-note">Up 45% vs. 2019 baseline</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">U.S. Frozen Snacks</div>
+          <div class="kpi-value">$4.4B</div>
+          <div class="kpi-delta up">&#9650; 11.0% CAGR</div>
+          <div class="kpi-note">Fastest-growing U.S. segment</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Breaded Chicken (Global)</div>
+          <div class="kpi-value">$23.1B</div>
+          <div class="kpi-delta up">&#9650; 5.8% CAGR</div>
+          <div class="kpi-note">$38.4B projected by 2033</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Plant-Based Frozen</div>
+          <div class="kpi-value">$5.0B</div>
+          <div class="kpi-delta up">&#9650; 11.6% CAGR</div>
+          <div class="kpi-note">$12B projected by 2034</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Segment Growth Rates (CAGR)</div>
+              <div class="card-subtitle">Annual compound growth by product category</div>
+            </div>
+          </div>
+          <div class="chart-container"><canvas id="chartGrowth"></canvas></div>
+          <div class="source">Sources: Grand View Research, Fortune Business Insights, Mordor Intelligence, Technavio</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">U.S. Frozen Food Sales Over Time</div>
+              <div class="card-subtitle">Retail sales growth trajectory ($B)</div>
+            </div>
+          </div>
+          <div class="chart-container"><canvas id="chartTimeline"></canvas></div>
+          <div class="source">Sources: AFFI/FMI Power of Frozen 2026, Grand View Research, Market Data Forecast</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Regional Market Share (Global)</div>
+              <div class="card-subtitle">2025 estimated market distribution</div>
+            </div>
+          </div>
+          <div class="chart-container"><canvas id="chartRegion"></canvas></div>
+          <div class="source">Sources: Grand View Research, Fortune Business Insights</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">U.S. Distribution Channel Shift</div>
+              <div class="card-subtitle">Dollar share change vs. 2019 baseline</div>
+            </div>
+          </div>
+          <div class="chart-container"><canvas id="chartDistribution"></canvas></div>
+          <div class="source">Sources: AFFI/FMI Power of Frozen 2026, Food Dive</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== SEGMENTS SECTION ============== -->
+    <div id="segments" class="section">
+      <div class="section-header">
+        <div class="section-title">Product Segments</div>
+        <div class="section-desc">Detailed market sizing and growth for all major frozen food product categories.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Frozen Food Segments — Market Size &amp; Growth</div>
+            <div class="card-subtitle">Global market data, 2024–2030+</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Segment</th><th>Market Size (2024–25)</th><th>Forecast</th><th>CAGR</th><th>Growth Signal</th><th>Key Note</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Frozen Ready Meals</td><td class="mono">$41.5B</td><td class="mono">$59.9B (2030)</td><td><span class="badge badge-green">5.4%</span></td><td>Moderate</td><td>42% of U.S. frozen market</td></tr>
+              <tr><td>Frozen Snacks & Appetizers</td><td class="mono">$119.7B</td><td class="mono">$175.4B (2034)</td><td><span class="badge badge-green">4.4–6.5%</span></td><td>High</td><td>U.S. snacks up 70% vs. 2019</td></tr>
+              <tr><td>Frozen Meat & Poultry</td><td class="mono">$94.5B</td><td class="mono">$115.8B (2030)</td><td><span class="badge badge-blue">3.1%</span></td><td>Moderate</td><td>Chicken fastest sub-segment</td></tr>
+              <tr><td>Frozen Vegetables</td><td class="mono">$21–57B</td><td class="mono">$102.3B (2035)</td><td><span class="badge badge-green">5.0–6.0%</span></td><td>Moderate-High</td><td>Broccoli leads at 18% share</td></tr>
+              <tr><td>Frozen Desserts / Ice Cream</td><td class="mono">$131.4B</td><td class="mono">$198.2B (2034)</td><td><span class="badge badge-blue">4.2%</span></td><td>Moderate</td><td>23% of total frozen food</td></tr>
+              <tr><td>Frozen Bakery</td><td class="mono">$19.8–70.6B</td><td class="mono">$36.5–95.7B</td><td><span class="badge badge-green">5.2–7.1%</span></td><td>Moderate-High</td><td>Foodservice drives growth</td></tr>
+              <tr><td>Frozen Seafood</td><td class="mono">$23.3–32.8B</td><td class="mono">$41.4B (2030)</td><td><span class="badge badge-green">4.8–6.2%</span></td><td>Moderate-High</td><td>Fish = 44% share</td></tr>
+              <tr><td>Frozen Pizza</td><td class="mono">$22.7B</td><td class="mono">$28.0B (2030)</td><td><span class="badge badge-blue">3.5%</span></td><td>Moderate</td><td>"Free from" variants at 7.9% CAGR</td></tr>
+              <tr><td>Frozen Breakfast</td><td class="mono">+$2.5B growth</td><td class="mono">+$3.0B (2030)</td><td><span class="badge badge-green">8.0–8.8%</span></td><td>High</td><td>Bakery products dominate</td></tr>
+              <tr><td>Frozen Fruits</td><td class="mono">$4.6B</td><td class="mono">$8.8B (2034)</td><td><span class="badge badge-green">6.7%</span></td><td>High</td><td>Berries = 35% share</td></tr>
+              <tr><td>Plant-Based / Alternatives</td><td class="mono">$5.0B</td><td class="mono">$12.0B (2034)</td><td><span class="badge badge-purple">11.6%</span></td><td>Very High</td><td>Fastest growing overall</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source">Sources: Grand View Research, Fortune Business Insights, Mordor Intelligence, MarketsandMarkets, Technavio, AFFI/FMI</div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">Segment Market Size Comparison</div>
+            <div class="card-subtitle">Estimated global market size, $B</div>
+          </div></div>
+          <div class="chart-container"><canvas id="chartSegmentSize"></canvas></div>
+          <div class="source">Sources: Multiple market research firms (see table above)</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">U.S. Segment Breakdown</div>
+            <div class="card-subtitle">Approximate share of $91.6B U.S. market</div>
+          </div></div>
+          <div class="chart-container"><canvas id="chartUSSegment"></canvas></div>
+          <div class="source">Sources: Grand View Research, Market Data Forecast, AFFI/FMI</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============== BREADED PRODUCTS SECTION ============== -->
+    <div id="breaded" class="section">
+      <div class="section-header">
+        <div class="section-title">Breaded Products Deep Dive</div>
+        <div class="section-desc">Detailed analysis of the breaded and coated frozen food segment — chicken, seafood, appetizers, and coating innovation.</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Breaded Chicken (Global)</div>
+          <div class="kpi-value">$23.1B</div>
+          <div class="kpi-delta up">&#9650; 5.8% CAGR to 2033</div>
+          <div class="kpi-note">N. America = 38% ($8.8B)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Fish Sticks / Breaded Fish</div>
+          <div class="kpi-value">$3.5B</div>
+          <div class="kpi-delta up">&#9650; 5.2% CAGR</div>
+          <div class="kpi-note">Pollock & cod primary species</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Batter & Breader Premixes</div>
+          <div class="kpi-value">$3.1B</div>
+          <div class="kpi-delta up">&#9650; 6.7% CAGR</div>
+          <div class="kpi-note">Panko fastest at 9.1% CAGR</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Air Fryer Ready Snacks</div>
+          <div class="kpi-value">$6.1B</div>
+          <div class="kpi-delta up">&#9650; 8.7% CAGR</div>
+          <div class="kpi-note">48% of U.S. households own air fryers</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">Breaded Products Market Breakdown</div>
+            <div class="card-subtitle">Global market size by sub-segment, $B</div>
+          </div></div>
+          <div class="chart-container"><canvas id="chartBreaded"></canvas></div>
+          <div class="source">Sources: Dataintelo, Emergen Research, Future Market Insights, Mordor Intelligence</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">Breaded Chicken Sub-Segments</div>
+            <div class="card-subtitle">Share of frozen chicken market by product type</div>
+          </div></div>
+          <div class="chart-container"><canvas id="chartChickenSubs"></canvas></div>
+          <div class="source">Sources: Zion Market Research, Dataintelo</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div>
+          <div class="card-title">Breading Innovation Trends</div>
+          <div class="card-subtitle">Key coating and formulation innovations driving growth</div>
+        </div></div>
+        <div class="insight-grid">
+          <div class="insight">
+            <div class="insight-icon orange">&#x1F525;</div>
+            <div class="insight-content">
+              <div class="insight-title">Air Fryer Optimization</div>
+              <div class="insight-text">Thinner coatings with reduced moisture, vented packaging, and reformulated starches. Iceland x Ninja range launched April 2025.</div>
+            </div>
+          </div>
+          <div class="insight">
+            <div class="insight-icon green">&#x1F33E;</div>
+            <div class="insight-content">
+              <div class="insight-title">Gluten-Free Breading</div>
+              <div class="insight-text">Rice flour, pulse flours (pea, chickpea, faba bean), and functional starches delivering comparable crispiness. GF prepared food market: $2.6B, 5.3% CAGR.</div>
+            </div>
+          </div>
+          <div class="insight">
+            <div class="insight-icon blue">&#x1F4AA;</div>
+            <div class="insight-content">
+              <div class="insight-title">Protein-Enriched Coatings</div>
+              <div class="insight-text">Pulse-protein layers boost per-serving protein. 83% of consumers interested in high-protein foods. High-protein bakery market: $4.5B.</div>
+            </div>
+          </div>
+          <div class="insight">
+            <div class="insight-icon red">&#x1F336;</div>
+            <div class="insight-content">
+              <div class="insight-title">Global Flavor Coatings</div>
+              <div class="insight-text">Gochujang, Nashville Hot, tikka masala, and birria seasoned coatings. Indian frozen +36%, Korean fastest-growing dining force.</div>
+            </div>
+          </div>
+          <div class="insight">
+            <div class="insight-icon purple">&#x1F331;</div>
+            <div class="insight-content">
+              <div class="insight-title">Plant-Based Breaded Items</div>
+              <div class="insight-text">Cauliflower wings, jackfruit-based products, mushroom bites. Moving beyond Buffalo into global flavor profiles.</div>
+            </div>
+          </div>
+          <div class="insight">
+            <div class="insight-icon green">&#x2728;</div>
+            <div class="insight-content">
+              <div class="insight-title">Premium / Artisanal Coatings</div>
+              <div class="insight-text">Multi-textured extruded crumbs, herb-parmesan crusts, truffle-seasoned breading. Panko is the fastest-growing style at 9.1% CAGR.</div>
+            </div>
+          </div>
+        </div>
+        <div class="source">Sources: FoodBev (Dec 2025), Puratos, Future Market Insights, Grand View Research</div>
+      </div>
+    </div>
+
+    <!-- ============== OPPORTUNITIES SECTION ============== -->
+    <div id="opportunities" class="section">
+      <div class="section-header">
+        <div class="section-title">Product Opportunities</div>
+        <div class="section-desc">Top 10 recommended product introductions ranked by combined opportunity score (market size, growth rate, whitespace intensity).</div>
+      </div>
+
+      <div class="opp-grid" id="oppGrid"></div>
+
+      <div class="card">
+        <div class="card-header"><div>
+          <div class="card-title">Opportunity Scoring Matrix</div>
+          <div class="card-subtitle">Estimated market potential vs. whitespace level</div>
+        </div></div>
+        <div class="chart-container" style="height:360px"><canvas id="chartOpportunity"></canvas></div>
+        <div class="source">Sources: Multiple — see individual opportunity cards for detailed sourcing</div>
+      </div>
+    </div>
+
+    <!-- ============== TRENDS SECTION ============== -->
+    <div id="trends" class="section">
+      <div class="section-header">
+        <div class="section-title">Consumer Trends</div>
+        <div class="section-desc">Key consumer behavior shifts and demand signals shaping frozen food innovation in 2025–2026.</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Use Frozen Every Few Days+</div>
+          <div class="kpi-value">40%</div>
+          <div class="kpi-delta up">&#9650; from 35% (2019)</div>
+          <div class="kpi-note">Frequency increasing steadily</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Plan to Buy More Frozen</div>
+          <div class="kpi-value">33%</div>
+          <div class="kpi-delta up">&#9650; Strongest intent in years</div>
+          <div class="kpi-note">Value + convenience driven</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Combine Fresh + Frozen</div>
+          <div class="kpi-value">77%</div>
+          <div class="kpi-delta up">&#9650; from 71% (2023)</div>
+          <div class="kpi-note">Cross-merchandising opportunity</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Buy Frozen Online</div>
+          <div class="kpi-value">90%</div>
+          <div class="kpi-delta up">&#9650; from 82% (2020)</div>
+          <div class="kpi-note">Of online grocery shoppers</div>
+        </div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">Fastest-Growing Frozen Trends</div>
+            <div class="card-subtitle">Volume or sales growth by trend category</div>
+          </div></div>
+          <div class="chart-container"><canvas id="chartTrends"></canvas></div>
+          <div class="source">Sources: Conagra 2026, AFFI/FMI, FoodBev, Ingredients Network</div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">Consumer Purchase Drivers</div>
+            <div class="card-subtitle">What matters most when buying frozen</div>
+          </div></div>
+          <div class="chart-container"><canvas id="chartDrivers"></canvas></div>
+          <div class="source">Sources: AFFI/FMI Power of Frozen 2026, Accio</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div>
+          <div class="card-title">Restaurant-to-Retail Crossover Pipeline</div>
+          <div class="card-subtitle">Hot restaurant trends entering the frozen aisle (2026–2028 launch window)</div>
+        </div></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Restaurant Trend</th><th>Frozen Status</th><th>Growth Signal</th><th>Opportunity</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Korean Fried Chicken</td><td><span class="badge badge-orange">Emerging</span></td><td>Fastest-growing dining force</td><td>Full-scale frozen KFC line with authentic coatings</td></tr>
+              <tr><td>Bao Buns</td><td><span class="badge badge-green">+583% vol.</span></td><td>Massive street food growth</td><td>Expand flavors: Korean BBQ, katsu, Indian</td></tr>
+              <tr><td>Nashville Hot Chicken</td><td><span class="badge badge-blue">Warehouse clubs</span></td><td>Cajun +35% volume</td><td>Premiumize with clean label; expand to grocery</td></tr>
+              <tr><td>Birria Tacos</td><td><span class="badge badge-orange">Emerging</span></td><td>Latin fusion trending</td><td>Frozen kits with protein, tortillas, consomme</td></tr>
+              <tr><td>Smash Burgers</td><td><span class="badge badge-red">Under-represented</span></td><td>QSR innovation wave</td><td>Frozen kits with pre-seasoned patties + sides</td></tr>
+              <tr><td>Korean Corn Dogs</td><td><span class="badge badge-red">Nearly absent</span></td><td>TikTok viral, street food</td><td>Premium K-Dog with cheese pull, air fryer ready</td></tr>
+              <tr><td>Vietnamese/Filipino</td><td><span class="badge badge-red">Nearly absent</span></td><td>NRA What's Hot 2025</td><td>Lumpia, banh mi rolls, lemongrass chicken</td></tr>
+              <tr><td>Premium Ramen</td><td><span class="badge badge-red">Absent (quality)</span></td><td>Japanese cuisine +19% vol.</td><td>Frozen broth + noodle kits</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source">Sources: NRA What's Hot 2025, Conagra Future of Frozen 2026, Meat+Poultry, FoodBev</div>
+      </div>
+    </div>
+
+    <!-- ============== COMPETITIVE SECTION ============== -->
+    <div id="competitive" class="section">
+      <div class="section-header">
+        <div class="section-title">Competitive Landscape</div>
+        <div class="section-desc">Top frozen food companies, market share concentration, recent M&amp;A, and private label dynamics.</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Top 5 Global Share</div>
+          <div class="kpi-value">50–55%</div>
+          <div class="kpi-delta flat">Moderately consolidated</div>
+          <div class="kpi-note">Nestle, Conagra, Gen. Mills, Unilever, Tyson</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Private Label Growth</div>
+          <div class="kpi-value">+3.8%</div>
+          <div class="kpi-delta up">&#9650; YoY H1 2025</div>
+          <div class="kpi-note">21.3% dollar share, 23.5% unit share</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Largest Deal (2023–2026)</div>
+          <div class="kpi-value">$36B</div>
+          <div class="kpi-delta flat">Mars → Kellanova</div>
+          <div class="kpi-note">Includes Eggo, MorningStar Farms</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div>
+          <div class="card-title">Top Frozen Food Companies — Revenue &amp; Key Brands</div>
+        </div></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Company</th><th>Revenue (FY2025)</th><th>Key Frozen Brands</th><th>Market Position</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nestle</td><td class="mono">CHF 89.5B (total)</td><td>Stouffer's, DiGiorno, Hot Pockets, Lean Cuisine</td><td>Stouffer's = #1 single-serve dinner in U.S.</td></tr>
+              <tr><td>Conagra Brands</td><td class="mono">$11.6B</td><td>Birds Eye, Healthy Choice, Marie Callender's, Banquet</td><td>Largest U.S. frozen food portfolio</td></tr>
+              <tr><td>General Mills</td><td class="mono">$19.5B</td><td>Totino's, Pillsbury, Old El Paso, Annie's</td><td>Totino's = top frozen snack brand</td></tr>
+              <tr><td>Tyson Foods</td><td class="mono">$54.4B</td><td>Tyson, Jimmy Dean, Hillshire Farm, Ball Park</td><td>Dominant in frozen chicken & breakfast</td></tr>
+              <tr><td>Nomad Foods</td><td class="mono">EUR 3.0B</td><td>Birds Eye (UK), Iglo, Findus, Goodfella's</td><td>Europe's #1 frozen company</td></tr>
+              <tr><td>Ajinomoto</td><td class="mono">JPY 279B (frozen)</td><td>Ling Ling, Gyoza, frozen pasta</td><td>~12% global share (methodology varies)</td></tr>
+              <tr><td>McCain Foods</td><td class="mono">CAD $16B</td><td>McCain fries, Strong Roots (acquired)</td><td>World's largest frozen potato producer</td></tr>
+              <tr><td>JBS / Pilgrim's Pride</td><td class="mono">$18–20B (PPC)</td><td>Just Bare, Pilgrim's branded</td><td>Just Bare: 1% → 13% category share in 3 years</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="source">Sources: Company filings (FY2025), Statista, DCF Modeling, Reuters, Future Market Insights</div>
+      </div>
+
+      <div class="chart-row">
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">Breaded Products — Key Competitors</div>
+          </div></div>
+          <div style="padding:8px 0">
+            <div class="comp-bar">
+              <div class="comp-bar-label">Tyson</div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width:85%;background:var(--chart-1)">Dominant</div></div>
+            </div>
+            <div class="comp-bar">
+              <div class="comp-bar-label">Pilgrim's / Just Bare</div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width:60%;background:var(--chart-2)">Fast-growing</div></div>
+            </div>
+            <div class="comp-bar">
+              <div class="comp-bar-label">Perdue Farms</div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width:50%;background:var(--chart-3)">Strong</div></div>
+            </div>
+            <div class="comp-bar">
+              <div class="comp-bar-label">Gorton's</div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width:40%;background:var(--chart-4)">#1 seafood</div></div>
+            </div>
+            <div class="comp-bar">
+              <div class="comp-bar-label">Banquet (Conagra)</div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width:35%;background:var(--chart-5)">Value tier</div></div>
+            </div>
+            <div class="comp-bar">
+              <div class="comp-bar-label">High Liner Foods</div>
+              <div class="comp-bar-track"><div class="comp-bar-fill" style="width:30%;background:var(--chart-6)">Van de Kamp's acq.</div></div>
+            </div>
+          </div>
+          <div class="source">Sources: Company reports, industry analysis</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div>
+            <div class="card-title">Notable M&amp;A Deals (2023–2026)</div>
+          </div></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Deal</th><th>Value</th><th>Year</th></tr></thead>
+              <tbody>
+                <tr><td>Mars acquires Kellanova</td><td class="mono">$36.0B</td><td>2024</td></tr>
+                <tr><td>Ferrero acquires WK Kellogg</td><td class="mono">$3.1B</td><td>2025</td></tr>
+                <tr><td>Investindustrial acquires TreeHouse Foods</td><td class="mono">$2.9B</td><td>2025</td></tr>
+                <tr><td>Conagra sells Chef Boyardee</td><td class="mono">$600M</td><td>2025</td></tr>
+                <tr><td>Chobani acquires Daily Harvest</td><td class="mono">N/A</td><td>2025</td></tr>
+                <tr><td>High Liner acquires Van de Kamp's</td><td class="mono">$55M</td><td>2025</td></tr>
+                <tr><td>Seneca acquires Green Giant</td><td class="mono">N/A</td><td>Mar 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="source">Sources: Food Dive, PR Newswire, Seafood Source, Capstone Partners</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ========= THEME TOGGLE =========
+let currentTheme = 'dark';
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', currentTheme);
+  updateChartsTheme();
+}
+
+// ========= SECTION SWITCHING =========
+function switchSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  // Re-render charts for the newly visible section
+  setTimeout(() => {
+    Object.values(Chart.instances).forEach(c => c.resize());
+  }, 50);
+}
+
+// ========= CHART CONFIG HELPERS =========
+function getTextColor() { return getComputedStyle(document.documentElement).getPropertyValue('--text-muted').trim(); }
+function getGridColor() { return getComputedStyle(document.documentElement).getPropertyValue('--border').trim(); }
+function getChartColors(n) {
+  const cs = getComputedStyle(document.documentElement);
+  const colors = [];
+  for (let i = 1; i <= n; i++) colors.push(cs.getPropertyValue('--chart-' + (((i - 1) % 11) + 1)).trim());
+  return colors;
+}
+
+const chartDefaults = () => ({
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { labels: { color: getTextColor(), font: { family: "'Inter',sans-serif", size: 11 }, padding: 12, usePointStyle: true, pointStyleWidth: 8 } },
+    tooltip: { backgroundColor: 'rgba(0,0,0,0.85)', titleFont: { family: "'Inter',sans-serif", size: 12 }, bodyFont: { family: "'JetBrains Mono',monospace", size: 12 }, cornerRadius: 6, padding: 10 }
+  },
+  scales: {
+    x: { ticks: { color: getTextColor(), font: { family: "'Inter',sans-serif", size: 11 } }, grid: { color: getGridColor(), drawBorder: false } },
+    y: { ticks: { color: getTextColor(), font: { family: "'JetBrains Mono',monospace", size: 11 } }, grid: { color: getGridColor(), drawBorder: false } }
+  }
+});
+
+// ========= CHART: SEGMENT GROWTH RATES =========
+const ctxGrowth = document.getElementById('chartGrowth').getContext('2d');
+const chartGrowth = new Chart(ctxGrowth, {
+  type: 'bar',
+  data: {
+    labels: ['Plant-Based', 'Snacks (US)', 'Breakfast', 'Chicken', 'Fruits', 'Bakery', 'Vegetables', 'Seafood', 'Ready Meals', 'Desserts', 'Pizza', 'Meat'],
+    datasets: [{
+      label: 'CAGR (%)',
+      data: [11.6, 11.0, 8.4, 6.6, 6.7, 6.2, 5.5, 5.5, 5.4, 4.3, 5.0, 3.2],
+      backgroundColor: getChartColors(12),
+      borderRadius: 4,
+      barPercentage: 0.7
+    }]
+  },
+  options: {
+    ...chartDefaults(),
+    indexAxis: 'y',
+    plugins: { ...chartDefaults().plugins, legend: { display: false } },
+    scales: {
+      x: { ...chartDefaults().scales.x, title: { display: true, text: 'CAGR %', color: getTextColor(), font: { size: 11 } } },
+      y: { ...chartDefaults().scales.y, grid: { display: false } }
+    }
+  }
+});
+
+// ========= CHART: US SALES TIMELINE =========
+const ctxTimeline = document.getElementById('chartTimeline').getContext('2d');
+const chartTimeline = new Chart(ctxTimeline, {
+  type: 'line',
+  data: {
+    labels: ['2019', '2020', '2021', '2022', '2023', '2024', '2025E', '2028E', '2030E', '2033E'],
+    datasets: [{
+      label: 'U.S. Frozen Food Retail ($B)',
+      data: [60, 68, 72, 76, 80, 84.6, 91.6, 115, 135, 172.9],
+      borderColor: getChartColors(1)[0],
+      backgroundColor: 'transparent',
+      tension: 0.3,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      borderWidth: 2.5
+    }]
+  },
+  options: {
+    ...chartDefaults(),
+    plugins: { ...chartDefaults().plugins, legend: { display: false } },
+    scales: {
+      ...chartDefaults().scales,
+      y: { ...chartDefaults().scales.y, title: { display: true, text: '$ Billions', color: getTextColor(), font: { size: 11 } } }
+    }
+  }
+});
+
+// ========= CHART: REGIONAL SHARE =========
+const ctxRegion = document.getElementById('chartRegion').getContext('2d');
+const chartRegion = new Chart(ctxRegion, {
+  type: 'doughnut',
+  data: {
+    labels: ['Europe', 'North America', 'Asia Pacific', 'Rest of World'],
+    datasets: [{
+      data: [38.8, 37.6, 20.6, 3.0],
+      backgroundColor: getChartColors(4),
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '55%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: getTextColor(), font: { family: "'Inter',sans-serif", size: 11 }, padding: 14, usePointStyle: true } },
+      tooltip: { ...chartDefaults().plugins.tooltip, callbacks: { label: ctx => `${ctx.label}: ${ctx.raw}%` } }
+    }
+  }
+});
+
+// ========= CHART: DISTRIBUTION SHIFT =========
+const ctxDist = document.getElementById('chartDistribution').getContext('2d');
+const chartDist = new Chart(ctxDist, {
+  type: 'bar',
+  data: {
+    labels: ['Mass Retailers', 'Club Retailers', 'Online', 'Traditional Grocers'],
+    datasets: [{
+      label: 'Change vs. 2019',
+      data: [25, 14, 8, -40],
+      backgroundColor: [getChartColors(4)[0], getChartColors(4)[1], getChartColors(4)[2], getChartColors(4)[3]],
+      borderRadius: 4,
+      barPercentage: 0.6
+    }]
+  },
+  options: {
+    ...chartDefaults(),
+    plugins: { ...chartDefaults().plugins, legend: { display: false } },
+    scales: {
+      ...chartDefaults().scales,
+      y: { ...chartDefaults().scales.y, title: { display: true, text: '% Change', color: getTextColor(), font: { size: 11 } } }
+    }
+  }
+});
+
+// ========= CHART: SEGMENT SIZE =========
+const ctxSegSize = document.getElementById('chartSegmentSize').getContext('2d');
+const chartSegSize = new Chart(ctxSegSize, {
+  type: 'bar',
+  data: {
+    labels: ['Desserts', 'Snacks', 'Meat/Poultry', 'Ready Meals', 'Bakery', 'Seafood', 'Chicken', 'Pizza', 'Plant-Based', 'Fruits'],
+    datasets: [{
+      label: 'Global Market ($B)',
+      data: [131.4, 119.7, 94.5, 41.5, 45.2, 28.1, 25.8, 22.7, 5.0, 4.6],
+      backgroundColor: getChartColors(10),
+      borderRadius: 4,
+      barPercentage: 0.65
+    }]
+  },
+  options: {
+    ...chartDefaults(),
+    plugins: { ...chartDefaults().plugins, legend: { display: false } },
+    scales: {
+      ...chartDefaults().scales,
+      y: { ...chartDefaults().scales.y, title: { display: true, text: '$ Billions', color: getTextColor(), font: { size: 11 } } }
+    }
+  }
+});
+
+// ========= CHART: US SEGMENT =========
+const ctxUS = document.getElementById('chartUSSegment').getContext('2d');
+const chartUS = new Chart(ctxUS, {
+  type: 'doughnut',
+  data: {
+    labels: ['Ready Meals (42%)', 'Processed Meat/Poultry (9%)', 'Snacks & Appetizers (5%)', 'Pizza (8%)', 'Vegetables (7%)', 'Desserts/Ice Cream (12%)', 'Breakfast (5%)', 'Other (12%)'],
+    datasets: [{
+      data: [42, 9, 5, 8, 7, 12, 5, 12],
+      backgroundColor: getChartColors(8),
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '50%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: getTextColor(), font: { family: "'Inter',sans-serif", size: 10 }, padding: 10, usePointStyle: true } },
+      tooltip: { ...chartDefaults().plugins.tooltip }
+    }
+  }
+});
+
+// ========= CHART: BREADED PRODUCTS =========
+const ctxBreaded = document.getElementById('chartBreaded').getContext('2d');
+const chartBreaded = new Chart(ctxBreaded, {
+  type: 'bar',
+  data: {
+    labels: ['Breaded Chicken', 'Air Fryer Snacks', 'Fish Sticks', 'Batter/Breader Premixes'],
+    datasets: [
+      { label: 'Current ($B)', data: [23.1, 6.1, 3.5, 3.1], backgroundColor: getChartColors(1)[0], borderRadius: 4, barPercentage: 0.5 },
+      { label: 'Forecast ($B)', data: [38.4, 11.2, 5.8, 5.9], backgroundColor: getChartColors(2)[1], borderRadius: 4, barPercentage: 0.5 }
+    ]
+  },
+  options: {
+    ...chartDefaults(),
+    scales: {
+      ...chartDefaults().scales,
+      y: { ...chartDefaults().scales.y, title: { display: true, text: '$ Billions', color: getTextColor(), font: { size: 11 } } }
+    }
+  }
+});
+
+// ========= CHART: CHICKEN SUB-SEGMENTS =========
+const ctxChick = document.getElementById('chartChickenSubs').getContext('2d');
+const chartChick = new Chart(ctxChick, {
+  type: 'doughnut',
+  data: {
+    labels: ['Nuggets (35%)', 'Popcorn Chicken (20%)', 'Strips/Tenders (18%)', 'Patties (12%)', 'Wings (10%)', 'Other (5%)'],
+    datasets: [{
+      data: [35, 20, 18, 12, 10, 5],
+      backgroundColor: getChartColors(6),
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '50%',
+    plugins: {
+      legend: { position: 'bottom', labels: { color: getTextColor(), font: { family: "'Inter',sans-serif", size: 10 }, padding: 10, usePointStyle: true } }
+    }
+  }
+});
+
+// ========= PRODUCT OPPORTUNITIES =========
+const opportunities = [
+  { rank: 1, name: 'Korean Gochujang Chicken Bites (Air Fryer)', trends: ['Korean Flavor', 'Spicy/Heat', 'Air Fryer'], target: 'Gen Z, Millennials', potential: '$150–250M', whitespace: 'High', desc: 'Combines fastest-growing cuisine (Korean), spicy trend ($2B+), and air fryer optimization. No major brand dominates this space.' },
+  { rank: 2, name: 'Gluten-Free Protein-Enriched Tenders (Air Fryer)', trends: ['Gluten-Free', 'High Protein', 'Air Fryer'], target: 'Celiac, Fitness, GLP-1', potential: '$75–150M', whitespace: 'High', desc: 'GF prepared foods at 5.3% CAGR; protein is #1 frozen food purchase driver. Current GF tenders underperform in air fryers.' },
+  { rank: 3, name: 'Indian-Inspired Breaded Bites Variety Pack', trends: ['Global Cuisine', 'Bites Format'], target: 'Multicultural, Flexitarian', potential: '$100–175M', whitespace: 'Very High', desc: 'Indian cuisine +36% frozen volume growth. Bites & minis trend: $2.4B, +31% YoY. Very few SKUs available.' },
+  { rank: 4, name: 'Nashville Hot Cauliflower Wings (Clean Label)', trends: ['Plant-Based', 'Heat Trend', 'Clean Label'], target: 'Flexitarians, Spice fans', potential: '$60–120M', whitespace: 'High', desc: 'Plant-based wings in proliferation phase, but Nashville Hot is absent. Clean label GF breading adds differentiation.' },
+  { rank: 5, name: 'GLP-1-Friendly Protein Bowls (Global Flavors)', trends: ['High Protein', 'GLP-1', 'Global Flavors'], target: 'GLP-1 users (15M+)', potential: '$200–350M', whitespace: 'Medium', desc: '15M+ GLP-1 users need portion-controlled, high-protein meals. Globally flavored GLP-1 SKUs are absent.' },
+  { rank: 6, name: 'Premium Korean Corn Dogs (K-Dog, Air Fryer)', trends: ['Street Food', 'Novelty', 'Air Fryer'], target: 'Gen Z, Families', potential: '$80–150M', whitespace: 'Very High', desc: 'TikTok viral, no major CPG brand in mainstream retail. Panko/rice flour coating, mozzarella fill, air-fryer-perfect.' },
+  { rank: 7, name: 'Organic/Non-GMO Breaded Fish (Global Flavors)', trends: ['Clean Label', 'Organic', 'Sustainable'], target: 'Health-conscious families', potential: '$75–130M', whitespace: 'Medium', desc: 'Organic food +6.8% growth. Non-GMO Verified frozen products grew 41.6% over 2 years. Organic breaded fish is absent.' },
+  { rank: 8, name: 'Probiotic Gut Health Breakfast Bites', trends: ['Functional', 'Gut Health', 'Breakfast'], target: 'Preventive health, GLP-1', potential: '$50–250M', whitespace: 'Very High', desc: 'Probiotic frozen grew 33% over 3 years. Microencapsulation makes live cultures viable in frozen. Pioneer category.' },
+  { rank: 9, name: 'Vietnamese/Filipino Street Food Bites', trends: ['Emerging Ethnic', 'Bites Format'], target: 'AANHPI, Millennials', potential: '$40–80M', whitespace: 'Extreme', desc: 'NRA What\'s Hot 2025 top emerging cuisines. Nearly absent in frozen aisle. Lumpia & banh mi rolls = perfect frozen format.' },
+  { rank: 10, name: 'Premium Smash Burger Kit + Breaded Sides', trends: ['Restaurant-Quality', 'Premium Kit'], target: 'Millennial families', potential: '$100–200M', whitespace: 'High', desc: 'Restaurant-style frozen products at $14.3B. Smash burgers dominate QSR but absent in premium retail kits.' }
+];
+
+const oppGrid = document.getElementById('oppGrid');
+opportunities.forEach(o => {
+  const tags = o.trends.map(t => `<span class="opp-tag trend">${t}</span>`).join('');
+  oppGrid.innerHTML += `
+    <div class="opp-card">
+      <div class="opp-head">
+        <div class="opp-rank">${o.rank}</div>
+        <div class="opp-name">${o.name}</div>
+      </div>
+      <div class="opp-tags">${tags}<span class="opp-tag whitespace">${o.whitespace} whitespace</span></div>
+      <div class="opp-meta">
+        <div class="opp-meta-item"><div class="opp-meta-label">Market Potential</div><div class="opp-meta-value">${o.potential}</div></div>
+        <div class="opp-meta-item"><div class="opp-meta-label">Target Consumer</div><div class="opp-meta-value">${o.target}</div></div>
+      </div>
+      <div class="opp-desc">${o.desc}</div>
+    </div>`;
+});
+
+// ========= CHART: OPPORTUNITY BUBBLE =========
+const ctxOpp = document.getElementById('chartOpportunity').getContext('2d');
+const chartOpp = new Chart(ctxOpp, {
+  type: 'bubble',
+  data: {
+    datasets: opportunities.map((o, i) => ({
+      label: `#${o.rank} ${o.name.split('(')[0].trim()}`,
+      data: [{
+        x: { 'Medium': 2, 'High': 3, 'Very High': 4, 'Extreme': 5 }[o.whitespace],
+        y: parseFloat(o.potential.replace(/[^0-9.–]/g, '').split('–').reduce((a, b) => (parseFloat(a) + parseFloat(b)) / 2, 0)) || parseInt(o.potential.match(/\d+/g).reduce((a,b) => (parseInt(a)+parseInt(b))/2)),
+        r: 8 + i * 0.3
+      }],
+      backgroundColor: getChartColors(10)[i] + '99',
+      borderColor: getChartColors(10)[i],
+      borderWidth: 1.5
+    }))
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        ...chartDefaults().plugins.tooltip,
+        callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw.y}M potential` }
+      }
+    },
+    scales: {
+      x: {
+        ...chartDefaults().scales.x,
+        title: { display: true, text: 'Whitespace Level', color: getTextColor(), font: { size: 11 } },
+        ticks: { callback: v => ['', '', 'Medium', 'High', 'Very High', 'Extreme'][v], color: getTextColor() },
+        min: 1, max: 6
+      },
+      y: {
+        ...chartDefaults().scales.y,
+        title: { display: true, text: 'Estimated Market Potential ($M)', color: getTextColor(), font: { size: 11 } }
+      }
+    }
+  }
+});
+
+// ========= CHART: TRENDS =========
+const ctxTrends = document.getElementById('chartTrends').getContext('2d');
+const chartTrends = new Chart(ctxTrends, {
+  type: 'bar',
+  data: {
+    labels: ['Bao Buns', 'Indian Cuisine', 'Bites & Minis', 'Hot Honey', 'Frozen Snacks', 'Probiotic Foods', 'Air Fryer Ready', 'High Protein'],
+    datasets: [{
+      label: 'Growth %',
+      data: [583, 36, 31, 74, 70, 33, 48, 25],
+      backgroundColor: getChartColors(8),
+      borderRadius: 4,
+      barPercentage: 0.65
+    }]
+  },
+  options: {
+    ...chartDefaults(),
+    plugins: { ...chartDefaults().plugins, legend: { display: false } },
+    scales: {
+      ...chartDefaults().scales,
+      y: { ...chartDefaults().scales.y, title: { display: true, text: 'Growth % (varies by metric)', color: getTextColor(), font: { size: 11 } } }
+    }
+  }
+});
+
+// ========= CHART: PURCHASE DRIVERS =========
+const ctxDrivers = document.getElementById('chartDrivers').getContext('2d');
+const chartDrivers = new Chart(ctxDrivers, {
+  type: 'radar',
+  data: {
+    labels: ['Ease of Prep', 'Price/Value', 'Taste', 'Less Waste', 'Health Claims', 'Protein Content', 'Global Flavors', 'Air Fryer Ready'],
+    datasets: [{
+      label: 'Consumer Priority',
+      data: [95, 90, 88, 82, 75, 70, 65, 60],
+      backgroundColor: getChartColors(1)[0] + '30',
+      borderColor: getChartColors(1)[0],
+      borderWidth: 2,
+      pointBackgroundColor: getChartColors(1)[0],
+      pointRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      r: {
+        ticks: { color: getTextColor(), backdropColor: 'transparent', font: { size: 10 } },
+        grid: { color: getGridColor() },
+        pointLabels: { color: getTextColor(), font: { size: 11 } },
+        angleLines: { color: getGridColor() },
+        suggestedMin: 0, suggestedMax: 100
+      }
+    }
+  }
+});
+
+// ========= THEME UPDATE FOR CHARTS =========
+function updateChartsTheme() {
+  const allCharts = Object.values(Chart.instances);
+  allCharts.forEach(chart => {
+    if (chart.options.scales?.x) {
+      chart.options.scales.x.ticks.color = getTextColor();
+      chart.options.scales.x.grid.color = getGridColor();
+      if (chart.options.scales.x.title) chart.options.scales.x.title.color = getTextColor();
+    }
+    if (chart.options.scales?.y) {
+      chart.options.scales.y.ticks.color = getTextColor();
+      chart.options.scales.y.grid.color = getGridColor();
+      if (chart.options.scales.y.title) chart.options.scales.y.title.color = getTextColor();
+    }
+    if (chart.options.scales?.r) {
+      chart.options.scales.r.ticks.color = getTextColor();
+      chart.options.scales.r.grid.color = getGridColor();
+      chart.options.scales.r.pointLabels.color = getTextColor();
+      chart.options.scales.r.angleLines.color = getGridColor();
+    }
+    if (chart.options.plugins?.legend?.labels) {
+      chart.options.plugins.legend.labels.color = getTextColor();
+    }
+    // Update dataset colors
+    const colors = getChartColors(12);
+    chart.data.datasets.forEach((ds, i) => {
+      if (ds.backgroundColor && Array.isArray(ds.backgroundColor)) {
+        ds.backgroundColor = getChartColors(ds.backgroundColor.length);
+      } else if (chart.config.type === 'line') {
+        ds.borderColor = colors[i % 11];
+      }
+    });
+    chart.update('none');
+  });
+}
+</script>
+
+</body>
+</html>
